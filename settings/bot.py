@@ -11,5 +11,5 @@ class BotSettings:
     def from_env(env: Env) -> 'BotSettings':
         return BotSettings(
             token=env.str('BOT_TOKEN'),
-            admin_ids=env.list('ADMIN_IDS', int), # type: ignore
+            admin_ids=env.list('ADMIN_IDS', subcast=int),
         )

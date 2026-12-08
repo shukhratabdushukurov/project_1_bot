@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(30)
 );'''
 
-CATEGORY_TABLE_SQL = '''
+CATEGORIES_TABLE_SQL = '''
 CREATE TABLE IF NOT EXISTS categories (
     id SERIAL PRIMARY KEY,
     name VARCHAR(40)
@@ -19,3 +19,16 @@ CREATE TABLE IF NOT EXISTS products (
     quantity INTEGER,
     category_id INTEGER REFERENCES categories(id)
 );'''
+
+TABLE_EXISTS_SQL = '''
+SELECT EXISTS (
+    SELECT 1 FROM information_schema.tables 
+    WHERE table_schema = 'public'
+    AND table_name = %s
+);'''
+
+TABLES_DATA = {
+    'users': USER_TABLE_SQL,
+    'categories': CATEGORIES_TABLE_SQL,
+    'products': PRODUCT_TABLE_SQL,
+}
