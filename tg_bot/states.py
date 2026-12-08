@@ -5,3 +5,5 @@ class CategoryStates(StatesGroup):
 
     name = State()
 
+class CategoryUpdateStates(StatesGroup):
+    name = State()
