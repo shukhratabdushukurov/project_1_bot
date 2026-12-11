@@ -18,3 +18,11 @@ def admin_actions_kb():
         types.KeyboardButton('Просмотреть'),
     )
     return kb
+
+def categories_kb(categories):
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    for category in categories:
+        kb.add(
+            types.KeyboardButton(category.get('name'))
+        )
+    return kb
