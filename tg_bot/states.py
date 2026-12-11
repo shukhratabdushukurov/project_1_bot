@@ -7,3 +7,10 @@ class CategoryStates(StatesGroup):
 
 class CategoryUpdateStates(StatesGroup):
     name = State()
+
+class ProductStates(StatesGroup):
+    start = State()
+    name = State()
+    quantity = State()
+    price = State()
+    category_id = State()

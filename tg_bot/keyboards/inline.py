@@ -8,3 +8,11 @@ def category_actions_kb(category_id):
         InlineKeyboardButton('Удалить', callback_data=f'category_delete:{category_id}'),
     )
     return kb
+
+def product_actions_kb(product_id):
+    kb = InlineKeyboardMarkup()
+    kb.add(
+        InlineKeyboardButton('Изменить', callback_data=f'product_update:{product_id}'),
+        InlineKeyboardButton('Удалить', callback_data=f'product_delete:{product_id}'),
+    )
+    return kb
