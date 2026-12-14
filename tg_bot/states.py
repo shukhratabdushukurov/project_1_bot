@@ -14,3 +14,9 @@ class ProductStates(StatesGroup):
     quantity = State()
     price = State()
     category_id = State()
+
+class ProductUpdateStates(StatesGroup):
+    name = State()
+    quantity = State()
+    price = State()
+    category_id = State()
